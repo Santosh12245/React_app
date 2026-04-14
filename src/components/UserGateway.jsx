@@ -20,7 +20,7 @@ const UserGateway = () => {
   const [status, setStatus] = useState("active");
 
   const user = {
-    name: "Alex",
+    name: "Santosh",
     role: role,
     status: status,
   };
@@ -50,7 +50,7 @@ const UserGateway = () => {
 
         <div className="flex gap-4">
           <RoleSelector role={role} setRole={setRole} />
-          <StatusSelector status={status} setStatus={setStatus} /> {/* ✅ NEW */}
+          <StatusSelector status={status} setStatus={setStatus} />
         </div>
       </div>
 
