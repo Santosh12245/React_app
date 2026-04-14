@@ -1,6 +1,7 @@
 import Sidebar from "./Sidebar";
 import MainContent from "./MainContent";
 import StatusFooter from "./StatusFooter";
+import Footer from "../layout/Footer";
 
 const Dashboard = () => {
   return (
@@ -10,7 +11,7 @@ const Dashboard = () => {
 
       <div className="flex flex-col flex-1 min-h-screen">
         <MainContent />
-        <StatusFooter />
+        {/* <StatusFooter /> */}
       </div>
 
     </div>

@@ -1,6 +1,6 @@
 const NoAccess = () => {
   return (
-    <div className="flex justify-center items-center h-[70vh]">
+    <div className="flex justify-center items-center h-[80vh]">
       <div className="bg-white shadow-lg rounded-xl p-8 text-center max-w-md">
         <h2 className="text-xl font-bold text-red-600 mb-2">
           Access Restricted
