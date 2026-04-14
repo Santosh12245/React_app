@@ -1,30 +1,33 @@
+import { useState } from "react";
 import Dashboard from "./dashboard/Dashboard";
+import RoleSelector from "./common/RoleSelector";
+import NoAccess from "./common/NoAccess";
+import StatusSelector from "./common/StatusSelector";
 
 const AdminPanel = () => {
   return (
-    <div className="bg-yellow-100 border-l-4 border-yellow-500 p-4 m-4 rounded shadow">
-      <h2 className="font-bold text-yellow-700">
-        🔑 Admin Panel Access Granted
+    <div className="bg-green-100 border-l-4 border-green-500 p-4 m-4 rounded shadow">
+      <h2 className="font-bold text-green-700">
+        Admin Panel Active
       </h2>
-      <p className="text-sm text-gray-600">
-        You have elevated privileges.
-      </p>
     </div>
   );
 };
 
 const UserGateway = () => {
+  const [role, setRole] = useState("admin");
+  const [status, setStatus] = useState("active");
+
   const user = {
     name: "Alex",
-    role: "admin",
-    status: "active",
+    role: role,
+    status: status,
   };
 
-  // Suspended case
   if (user.status === "suspended") {
     return (
-      <div className="flex justify-center items-center h-screen bg-red-100">
-        <div className="bg-white p-8 rounded shadow text-center">
+      <div className="flex justify-center items-center h-screen bg-white-100">
+        <div className="bg-white p-10 rounded-xl shadow-lg text-center">
           <h1 className="text-red-600 font-bold text-xl">
             Account Suspended
           </h1>
@@ -38,13 +41,27 @@ const UserGateway = () => {
 
   return (
     <div>
-      <div className="p-4 text-lg font-semibold">
-        👋 Welcome, {user.name}
+      {/* Top Bar */}
+      <div className="flex justify-between items-center p-4 bg-gray-100 shadow">
+        <h1 className="text-lg font-semibold">
+          👋 Welcome, {user.name}
+        </h1>
+
+        <div className="flex gap-4">
+          <RoleSelector role={role} setRole={setRole} />
+          <StatusSelector status={status} setStatus={setStatus} /> {/* ✅ NEW */}
+        </div>
       </div>
 
-      {user.role === "admin" && <AdminPanel />}
-
-      <Dashboard />
+      {/* Role-based Rendering */}
+      {user.role === "admin" ? (
+        <>
+          <AdminPanel />
+          <Dashboard />
+        </>
+      ) : (
+        <NoAccess />
+      )}
     </div>
   );
 };
